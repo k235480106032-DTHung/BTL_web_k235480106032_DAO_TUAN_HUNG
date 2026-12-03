@@ -1,0 +1,68 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "3cc11d24.ff01a2",
+        "type": "comment",
+        "z": "f6f2187d.f17ca8",
+        "name": "WARNING: please check you have started this container with a volume that is mounted to /data\\n otherwise any flow changes are lost when you redeploy or upgrade the container\\n (e.g. upgrade to a more recent node-red docker image).\\n  If you are using named volumes you can ignore this warning.\\n Double click or see info side panel to learn how to start Node-RED in Docker to save your work",
+        "info": "\nTo start docker with a bind mount volume (-v option), for example:\n\n```\ndocker run -it -p 1880:1880 -v /home/user/node_red_data:/data --name mynodered nodered/node-red\n```\n\nwhere `/home/user/node_red_data` is a directory on your host machine where you want to store your flows.\n\nIf you do not do this then you can experiment and redploy flows, but if you restart or upgrade the container the flows will be disconnected and lost. \n\nThey will still exist in a hidden data volume, which can be recovered using standard docker techniques, but that is much more complex than just starting with a named volume as described above.",
+        "x": 350,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "f0d6e351d712cfa7",
+        "type": "http in",
+        "z": "f6f2187d.f17ca8",
+        "name": "API Danh Sach Sinh Vien",
+        "url": "/api/sinhvien",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 110,
+        "y": 280,
+        "wires": [
+            [
+                "afa285f444fe0f83"
+            ]
+        ]
+    },
+    {
+        "id": "afa285f444fe0f83",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Xu ly du lieu & Tinh xep loai",
+        "func": "// Danh sách dữ liệu đầu vào mô phỏng kết quả học phần Lập trình Web\nconst rawData = [\n    { msv: \"K235480106032\", name: \"Đào Tuấn Hưng\", lop: \"K59KMT.01\", diemQT: 9.0, diemThi: 8.5 },\n    { msv: \"K235480106015\", name: \"Nguyễn Văn An\", lop: \"K59KMT.01\", diemQT: 8.0, diemThi: 7.5 },\n    { msv: \"K235480106048\", name: \"Trần Thị Bình\", lop: \"K59KMT.01\", diemQT: 9.5, diemThi: 9.0 }\n];\n\n// Thuật toán tính điểm tổng kết (40% QT + 60% Thi) và xếp loại học lực\nconst dssv = rawData.map(sv => {\n    const diemTK = Number((sv.diemQT * 0.4 + sv.diemThi * 0.6).toFixed(2));\n    let xepLoai = \"Trung bình\";\n    if (diemTK >= 8.5) xepLoai = \"Giỏi\";\n    else if (diemTK >= 7.0) xepLoai = \"Khá\";\n\n    return {\n        msv: sv.msv,\n        name: sv.name,\n        lop: sv.lop,\n        diemTK: diemTK,\n        xepLoai: xepLoai\n    };\n});\n\n// Đóng gói JSON phản hồi theo chuẩn RESTful API\nmsg.headers = {\n    \"Content-Type\": \"application/json; charset=utf-8\"\n};\nmsg.payload = {\n    ok: 1,\n    msg: \"Truy vấn dữ liệu API thành công\",\n    hocPhan: \"Lập trình Web - Bài tập lớn Chương 4\",\n    thoiGian: new Date().toLocaleString(\"vi-VN\"),\n    tongSo: dssv.length,\n    dssv: dssv\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 320,
+        "wires": [
+            [
+                "e5f0fe329e626358"
+            ]
+        ]
+    },
+    {
+        "id": "e5f0fe329e626358",
+        "type": "http response",
+        "z": "f6f2187d.f17ca8",
+        "name": "JSON Response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 690,
+        "y": 380,
+        "wires": []
+    }
+]

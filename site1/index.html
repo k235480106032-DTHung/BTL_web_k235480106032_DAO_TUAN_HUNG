@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTL Lập Trình Web - Đào Tuấn Hưng (K235480106032)</title>
+    <style>
+        * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f0f4f8; color: #1e293b; margin: 0; padding: 30px 15px; }
+        .container { max-width: 900px; margin: 0 auto; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #0f4c81, #1d4ed8); color: #ffffff; padding: 24px 30px; }
+        .header h1 { margin: 0 0 8px 0; font-size: 21px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .student-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; background: rgba(255, 255, 255, 0.12); padding: 14px 18px; border-radius: 8px; margin-top: 14px; font-size: 14px; }
+        .content { padding: 28px 30px; }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+        .btn-fetch { background-color: #16a34a; color: white; border: none; padding: 10px 20px; font-size: 15px; font-weight: 600; border-radius: 6px; cursor: pointer; }
+        .btn-fetch:hover { background-color: #15803d; }
+        .status-badge { font-size: 14px; padding: 6px 12px; border-radius: 6px; background: #e2e8f0; color: #334155; font-weight: 500; }
+        .status-ok { background: #dcfce7; color: #166534; }
+        .status-err { background: #fee2e2; color: #991b1b; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #cbd5e1; padding: 12px 14px; text-align: left; font-size: 14px; }
+        th { background-color: #f1f5f9; color: #0f172a; font-weight: 600; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+        .tag-gioi { background: #dbeafe; color: #1e40af; padding: 3px 10px; border-radius: 99px; font-weight: 600; font-size: 12px; }
+        .tag-kha { background: #fef3c7; color: #92400e; padding: 3px 10px; border-radius: 99px; font-weight: 600; font-size: 12px; }
+        .raw-json { margin-top: 22px; background: #0f172a; color: #38bdf8; padding: 14px; border-radius: 8px; font-family: Consolas, monospace; font-size: 13px; overflow-x: auto; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Hệ Thống Tích Hợp Dịch Vụ RESTful API — Node-RED & Nginx</h1>
+            <div>Học phần: <strong>Lập trình Web</strong> | Tên miền: <strong>site1.hungtuan.id.vn</strong></div>
+            <div class="student-info">
+                <div><strong>Sinh viên:</strong> Đào Tuấn Hưng</div>
+                <div><strong>Mã sinh viên:</strong> K235480106032</div>
+                <div><strong>Lớp:</strong> K59KMT.01</div>
+                <div><strong>Kiến trúc:</strong> Docker Microservices</div>
+            </div>
+        </div>
+        <div class="content">
+            <div class="toolbar">
+                <button class="btn-fetch" onclick="loadStudentData()">Gọi API lấy dữ liệu (/api/sinhvien)</button>
+                <span id="apiStatus" class="status-badge">Trạng thái: Sẵn sàng kết nối API</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Mã sinh viên</th>
+                        <th>Họ và tên</th>
+                        <th>Lớp</th>
+                        <th>Điểm tổng kết</th>
+                        <th>Xếp loại</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr><td colspan="6" style="text-align:center;">Đang tải dữ liệu từ API...</td></tr>
+                </tbody>
+            </table>
+            <div class="raw-json" id="jsonPreview">// Dữ liệu JSON từ /api/sinhvien...</div>
+        </div>
+    </div>
+    <script>
+        async function loadStudentData() {
+            const statusEl = document.getElementById("apiStatus");
+            const tbodyEl = document.getElementById("tableBody");
+            const jsonEl = document.getElementById("jsonPreview");
+            try {
+                const res = await fetch("/api/sinhvien");
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const data = await res.json();
+                if (data.ok === 1 && Array.isArray(data.dssv)) {
+                    statusEl.className = "status-badge status-ok";
+                    statusEl.textContent = "Thành công: " + data.msg + " (" + data.thoiGian + ")";
+                    tbodyEl.innerHTML = data.dssv.map((sv, i) => {
+                        const cls = sv.xepLoai === "Giỏi" ? "tag-gioi" : "tag-kha";
+                        return `<tr><td>${i+1}</td><td><strong>${sv.msv}</strong></td><td>${sv.name}</td><td>${sv.lop}</td><td><strong>${sv.diemTK}</strong></td><td><span class="${cls}">${sv.xepLoai}</span></td></tr>`;
+                    }).join("");
+                    jsonEl.textContent = JSON.stringify(data, null, 2);
+                }
+            } catch (err) {
+                statusEl.className = "status-badge status-err";
+                statusEl.textContent = "Lỗi: " + err.message;
+            }
+        }
+        window.addEventListener("DOMContentLoaded", loadStudentData);
+    </script>
+</body>
+</html>

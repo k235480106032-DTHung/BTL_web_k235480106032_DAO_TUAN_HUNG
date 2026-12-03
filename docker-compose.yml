@@ -1,0 +1,61 @@
+name: btl_web_k235480106032_dao_tuan_hung
+
+services:
+  nginx:
+    image: nginx:latest
+    container_name: hung_k235480106032_nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - ./site1:/var/www/site1
+      - ./site2:/var/www/site2
+    restart: always
+    depends_on:
+      - nodered
+      - mariadb
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: hung_k235480106032_nodered
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered_data:/data
+    restart: always
+
+  mariadb:
+    image: mariadb:latest
+    container_name: hung_k235480106032_mariadb
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword123
+      MYSQL_DATABASE: web_db
+      MYSQL_USER: web_user
+      MYSQL_PASSWORD: userpassword123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    restart: always
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: hung_k235480106032_phpmyadmin
+    environment:
+      PMA_HOST: mariadb
+      MYSQL_ROOT_PASSWORD: rootpassword123
+    ports:
+      - "8080:80"
+    restart: always
+    depends_on:
+      - mariadb
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: hung_k235480106032_cloudflared
+    command: tunnel --no-autoupdate run --token eyJhIjoiMTI2NTBkMWRhNDVhOGExZjlkNjIyMDU2ZTAxOGI4ZDEiLCJ0IjoiOTc5MWJhNWQtYmU5NC00ODQ1LThmZDItNDYxYzkxMTFjZTJhIiwicyI6Ik1qVmlNRGN4WXpFdFpHWXlOaTAwTWpoaUxUbGtNemN0WmpOaU5URTRZMkppWWpObSJ9
+    restart: always
+
+volumes:
+  nodered_data:
+  mariadb_data:

@@ -1,0 +1,7 @@
+# Loại trừ thư mục dữ liệu nhị phân của MariaDB và tệp tạm hệ thống
+mariadb_data/
+db_data/
+data/
+*.log
+.DS_Store
+Thumbs.db
