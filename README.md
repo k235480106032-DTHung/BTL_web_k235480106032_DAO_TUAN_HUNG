@@ -1,23 +1,9 @@
-Dưới đây là nội dung tệp `README.md` chuẩn chỉnh, đầy đủ thông tin sinh viên, kiến trúc hệ thống, hướng dẫn cài đặt nhanh và danh sách các minh chứng để bạn sao chép trực tiếp vào tệp `README.md` trên GitHub (chỉ cần thay lại đường dẫn tên tệp ảnh thực tế của bạn vào các thẻ `![...](images/...)`):
-
-```markdown
 # BÀI TẬP LỚN: PHÁT TRIỂN ỨNG DỤNG TRÊN NỀN WEB
 
-[![Ubuntu](https://img.shields.io/badge/OS-Ubuntu%2022.04.5%20LTS-E95420?logo=ubuntu&logoColor=white)](https://ubuntu.com/)
-[![Docker](https://img.shields.io/badge/Container-Docker%20Compose-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
-[![Nginx](https://img.shields.io/badge/Web%20Server-Nginx%20Reverse%20Proxy-009639?logo=nginx&logoColor=white)](https://nginx.org/)
-[![Node-RED](https://img.shields.io/badge/API-Node--RED-8F0000?logo=nodered&logoColor=white)](https://nodered.org/)
-[![Cloudflare](https://img.shields.io/badge/Tunnel-Cloudflare%20Zero%20Trust-F38020?logo=cloudflare&logoColor=white)](https://www.cloudflare.com/)
-
-## 1. Thông tin sinh viên thực hiện
-
-* **Họ và tên:** Đào Tuấn Hưng
-* **Mã sinh viên:** K235480106032
-* **Lớp:** K59KMT.K01
-* **Khóa:** 2023 – 2028
-* **Học phần:** Phát triển ứng dụng trên nền web
-* **Giảng viên hướng dẫn:** ThS. Đỗ Duy Cốp
-* **Đơn vị đào tạo:** Khoa Điện tử – Trường Đại học Kỹ thuật Công nghiệp (TNUT)
+- **Họ và tên:** Đào Tuấn Hưng
+- **Lớp:** K59KMT.K01
+- **Mã số sinh viên:** K235480106032
+- **Trường:** Đại học Kỹ thuật Công Nghiệp Thái Nguyên - TNUT 
 
 ---
 
